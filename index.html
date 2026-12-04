@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập 35 - Form Đăng Ký Người Dùng</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page-container">
+    <section class="card" aria-labelledby="form-title">
+      <header class="card-header">
+        <h1 id="form-title">Đăng Ký Tài Khoản</h1>
+        <p class="subtitle">Điền thông tin bên dưới để tạo tài khoản mới</p>
+      </header>
+
+      <!-- Thông báo tổng khi đăng ký thành công -->
+      <div id="success-banner" class="alert-success" role="status" aria-live="polite" hidden></div>
+
+      <!-- Dùng novalidate để JavaScript chủ động kiểm soát và hiển thị lỗi đồng nhất -->
+      <form id="register-form" novalidate>
+        <div class="form-group">
+          <label for="full-name">Họ và tên <span class="required">*</span></label>
+          <input
+            type="text"
+            id="full-name"
+            name="fullName"
+            placeholder="Ví dụ: Nguyễn Văn A"
+            autocomplete="name"
+            maxlength="80"
+          />
+          <p id="name-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email <span class="required">*</span></label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="example@email.com"
+            autocomplete="email"
+            maxlength="120"
+          />
+          <p id="email-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Mật khẩu <span class="required">*</span></label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Ít nhất 8 ký tự (chữ hoa, thường, số)"
+              autocomplete="new-password"
+              maxlength="100"
+            />
+            <button
+              type="button"
+              id="toggle-password"
+              class="btn-toggle-pw"
+              aria-label="Hiện hoặc ẩn mật khẩu"
+            >
+              Hiện
+            </button>
+          </div>
+          <ul class="pw-rules" aria-label="Yêu cầu mật khẩu">
+            <li id="rule-length">Ít nhất 8 ký tự</li>
+            <li id="rule-upper">Có ít nhất 1 chữ hoa (A-Z)</li>
+            <li id="rule-lower">Có ít nhất 1 chữ thường (a-z)</li>
+            <li id="rule-number">Có ít nhất 1 chữ số (0-9)</li>
+          </ul>
+          <p id="password-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label" for="agree-terms">
+            <input type="checkbox" id="agree-terms" name="agreeTerms" />
+            <span>Tôi đồng ý với các điều khoản sử dụng và chính sách bảo mật</span>
+          </label>
+          <p id="terms-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="btn-submit">Đăng ký ngay</button>
+      </form>
+
+      <!-- Hiển thị danh sách đã lưu trong LocalStorage để kiểm tra trực quan -->
+      <section class="saved-section" aria-label="Dữ liệu đã lưu trong LocalStorage">
+        <div class="saved-header">
+          <h2>Tài khoản đã lưu (LocalStorage)</h2>
+          <button type="button" id="clear-storage-btn" class="btn-clear-storage" hidden>
+            Xóa dữ liệu
+          </button>
+        </div>
+        <ul id="saved-users-list" class="saved-list"></ul>
+        <p id="empty-saved" class="empty-saved">Chưa có tài khoản nào được lưu.</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
